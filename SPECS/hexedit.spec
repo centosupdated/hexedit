@@ -1,15 +1,18 @@
+%global forgeurl https://github.com/pixel/hexedit
+
+Version: 1.6
+%forgemeta
+
 Summary: A hexadecimal file viewer and editor
 Name: hexedit
-Version: 1.5
-Release: 3%{?dist}
+Release: 1%{?dist}
 License: GPLv2+
-
 URL: http://rigaux.org/hexedit.html
-Source: https://github.com/pixel/%{name}/archive/%{version}.tar.gz
+Source: %{forgesource}
 
 Patch1: hexedit-1.2.13-config.patch
 # Document --color option.  Sent upstream 2013-04-05.
-Patch2: hexedit-1.5.patch
+Patch2: hexedit-1.6-fix-lsm.patch
 
 BuildRequires: ncurses-devel
 BuildRequires: gcc
@@ -22,7 +25,7 @@ as the file is read a piece at a time. Hexedit can be used to modify the file
 and search through it.
 
 %prep
-%setup -q -n %{name}-%{version}
+%forgesetup
 
 %patch1 -p1 -b .config
 %patch2 -p1
@@ -44,6 +47,10 @@ make install \
 %{_mandir}/man1/hexedit.1*
 
 %changelog
+* Mon May 02 2022 Richard W.M. Jones <rjones@redhat.com> - 1.6-1
+- New upstream version 1.6
+  resolves: rhbz#2081103
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.5-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
